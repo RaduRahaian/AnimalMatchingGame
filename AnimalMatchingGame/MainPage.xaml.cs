@@ -41,6 +41,7 @@
 
         //add a commit coment
         int tenthsOfSecondsElapsed = 0;
+        int bestTimetenthsOfSeconds = 0;
         private bool TimerTick()
         {
             if (!this.IsLoaded) return false;
@@ -52,6 +53,12 @@
 
             if (PlayAgainButton.IsVisible)
             {
+                if ((bestTimetenthsOfSeconds == 0) || (bestTimetenthsOfSeconds > tenthsOfSecondsElapsed))
+                {
+                    bestTimetenthsOfSeconds = tenthsOfSecondsElapsed;
+                    BestTime.Text = "Best time: " + (bestTimetenthsOfSeconds / 10F).ToString("0.0s");
+                }
+
                 tenthsOfSecondsElapsed = 0;
                 return false;
             }
