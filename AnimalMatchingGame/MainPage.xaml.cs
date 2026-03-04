@@ -39,13 +39,14 @@
 
         }
 
-
+        //add a commit coment
         int tenthsOfSecondsElapsed = 0;
         private bool TimerTick()
         {
             if (!this.IsLoaded) return false;
 
             tenthsOfSecondsElapsed++;
+
 
             TimeElapsed.Text = "Time elapsed: " + (tenthsOfSecondsElapsed / 10F).ToString("0.0s");
 
